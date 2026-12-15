@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On Persistent Socioeconomic Priors in Text-to-Image Models (AAAI-27)</title>
+<meta name="description" content="Project page for 'On Persistent Socioeconomic Priors in Text-to-Image Models', accepted at AAAI-27.">
+<style>
+  :root { --ink:#1d1d1f; --muted:#5b5b66; --accent:#9a3412; --line:#e6e2dc; --bg:#fbfaf8; --card:#ffffff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  .wrap { max-width:920px; margin:0 auto; padding:0 24px; }
+  header { padding:64px 0 32px; text-align:center; border-bottom:1px solid var(--line); }
+  .venue { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:600; }
+  h1 { font-size:clamp(28px,4.2vw,42px); line-height:1.2; margin:14px 0 22px; font-weight:normal; }
+  .authors { font-size:19px; }
+  .authors span { white-space:nowrap; margin:0 8px; }
+  .affil, .note { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--muted); font-size:14px; margin-top:8px; }
+  .links { margin-top:28px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; display:inline-block; padding:10px 20px; border-radius:999px; background:var(--ink); color:#fff; text-decoration:none; font-size:15px; font-weight:500; }
+  .btn:hover { background:var(--accent); }
+  section { padding:40px 0; border-bottom:1px solid var(--line); }
+  h2 { font-size:24px; font-weight:normal; margin:0 0 16px; }
+  p { font-size:17px; margin:0 0 14px; }
+  ol.findings { padding-left:22px; margin:0; }
+  ol.findings li { font-size:17px; margin-bottom:14px; }
+  ol.findings b { font-weight:600; }
+  .pdf { width:100%; height:85vh; min-height:600px; border:1px solid var(--line); border-radius:8px; background:var(--card); }
+  pre { background:#f1eee9; padding:18px; border-radius:8px; overflow-x:auto; font-size:13.5px; line-height:1.5; }
+  footer { padding:32px 0 56px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--muted); font-size:13px; text-align:center; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="venue">AAAI-27 &middot; AI for Social Impact Track</div>
+    <h1>On Persistent Socioeconomic Priors in Text-to-Image Models</h1>
+    <div class="authors">
+      <span>Mohana Singh<sup>1*</sup></span>
+      <span>Abhipsa Basu<sup>1*</sup></span>
+      <span>Maya Raghunathan<sup>2&dagger;</sup></span>
+      <span>R. Venkatesh Babu<sup>1</sup></span>
+    </div>
+    <div class="affil"><sup>1</sup>Vision and AI Lab, Indian Institute of Science, Bangalore &nbsp;&nbsp; <sup>2</sup>Independent Researcher</div>
+    <div class="note">*Equal contribution &nbsp;&middot;&nbsp; &dagger;Work done during internship at Vision and AI Lab, IISc</div>
+    <div class="links">
+      <a class="btn" href="aaai27_arxiv_full_version_submit.pdf">Paper (Extended Version, PDF)</a>
+      <a class="btn" href="https://github.com/moha23/socioeco-priors-t2i">Code</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Abstract</h2>
+    <p>The rapid proliferation of text-to-image (T2I) models raises significant concerns about the biases they propagate, particularly across geographic contexts. While prior work has established that these models, when conditioned on country prompts, often produce stereotypical socioeconomic representations, the mechanisms underlying this remains poorly understood. We investigate whether such biases stem from limited representational capacity or emerge during the generation process itself. Notably, we find that these models do not necessarily lack the representational capacity to depict diverse portrayals, yet they default to overwhelmingly imbalanced outputs. We then examine two potential upstream sources of bias, including the training data and text conditioning, and find that although both encode socioeconomic associations, neither sufficiently explains the magnitude of bias observed in default generations. Finally, through controlled editing and attribution analyses, we perform a mechanistic dissection of the diffusion process. Our experiments reveal (i) that socioeconomic bias is distributed across multiple components of the generation pipeline, including text conditioning and learned visual priors, (ii) an asymmetric rigidity that makes affluent portrayals of Global South countries substantially harder to induce than the reverse transition, and (iii) distinct semantic directions associated with different geographic tokens. Together, these findings provide new insights into how socioeconomic bias emerges during diffusion and motivate more principled approaches to debiasing and controllable generation.</p>
+  </section>
+
+  <section>
+    <h2>Key Findings</h2>
+    <ol class="findings">
+      <li><b>Models know more than they show.</b> Steering along a learned affluence direction yields a broad range of socioeconomic portrayals for every country while largely preserving cultural identity, so the skew is not a lack of representational capacity.</li>
+      <li><b>Upstream signals don't explain the magnitude.</b> The CLIP text encoder and sampled LAION training data both carry socioeconomic associations, but far milder than the skew in default generations.</li>
+      <li><b>Bias is distributed across the pipeline.</b> Global North country tokens act as localized modifiers of the entity, while Global South tokens spread attention over the whole scene and implicitly activate unprompted poverty-related concepts.</li>
+      <li><b>Asymmetric rigidity.</b> Editing Global South generations toward affluence takes substantially stronger interventions than the reverse, in both editing schemes and on SD3.5.</li>
+      <li><b>Country tokens encode distinct semantic directions.</b> Amplifying some country tokens mainly changes style; others consistently push toward lower-socioeconomic visual priors, including on edits of real images.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Paper</h2>
+    <object class="pdf" data="aaai27_arxiv_full_version_submit.pdf" type="application/pdf">
+      <p>Your browser can't display the PDF inline. <a href="aaai27_arxiv_full_version_submit.pdf">Download the paper</a>.</p>
+    </object>
+  </section>
+
+  <section>
+    <h2>BibTeX</h2>
+<pre>@inproceedings{singh2027socioeconomic,
+  title     = {On Persistent Socioeconomic Priors in Text-to-Image Models},
+  author    = {Singh, Mohana and Basu, Abhipsa and Raghunathan, Maya and Babu, R. Venkatesh},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</pre>
+  </section>
+</main>
+
+<footer>
+  Supported by Kotak IISc AI-ML Centre (KIAC) and a grant from Google.
+</footer>
+</body>
+</html>
