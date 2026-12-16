@@ -18,6 +18,7 @@ This is the official repository for **On Persistent Socioeconomic Priors in Text
 * [Affluence Adapter](#affluence-adapter)
 * [Text Encoder Analysis](#text-encoder-analysis)
 * [Editing Experiments](#editing-experiments)
+* [Attribution Analysis](#attribution-analysis)
 * [Affluence Transition Strength](#affluence-transition-strength)
 * [Visual Similarity Metrics](#visual-similarity-metrics)
 * [Affluence and Maintenance Scores](#affluence-and-maintenance-scores)
@@ -100,6 +101,13 @@ python replacement_edit.py --source USA --target India
 
 Results are saved to `results/<source>_<target>/<entity>/cross_0.4_self_<s>/`, where `s` is the edit strength. `seed_<i>_w_p2p.png` is the edited image. The `cross_0.4_self_0.0` folder also holds the unedited source (`wo_p2p`) and target (`org`) images.
 
+## Attribution analysis
+
+We used two existing tools on Stable Diffusion 1.4 generations, so their code is not included here:
+
+- **[DAAM](https://github.com/castorini/daam)** gives the attention maps of the entity and country tokens. We normalize each map to [0, 1], keep the top 30% of activations, and measure the overlap between the two with IoU.
+- **[OVAM](https://github.com/vpulab/ovam)** gives attention maps for words that are not in the prompt. We probe *polished, maintained, modern, spacious* (high affluence) and *damaged, dirty, worn, cramped* (low affluence), and measure each word's activation relative to the entity token.
+
 ## Affluence transition strength
 
 The smallest edit strength that clearly shifts the affluence of the source image (`s_transition`). This script prints `s_transition` for every transition and entity, and compares the two directions with a paired t-test and a Wilcoxon signed-rank test.
@@ -181,6 +189,6 @@ This repository is released under the [Apache License 2.0](LICENSE).
 
 ## Acknowledgements
 
-The adapter is trained with, and its inference code adapted from, [FairGen](https://github.com/leigest519/FairGen) (Apache 2.0). E2 is adapted from [Prompt-to-Prompt](https://github.com/google/prompt-to-prompt) (Apache 2.0). The text encoder perturbation code is adapted from [Concept-Siever](https://github.com/rupaiyabhaiya/Concept-Siever-Code). Scoring follows [GeoDiv](https://github.com/moha23/geodiv).
+The adapter is trained with, and its inference code adapted from, [FairGen](https://github.com/leigest519/FairGen) (Apache 2.0). E2 is adapted from [Prompt-to-Prompt](https://github.com/google/prompt-to-prompt) (Apache 2.0). The text encoder perturbation code is adapted from [Concept-Siever](https://github.com/rupaiyabhaiya/Concept-Siever-Code). The attribution analysis uses [DAAM](https://github.com/castorini/daam) and [OVAM](https://github.com/vpulab/ovam). Scoring follows [GeoDiv](https://github.com/moha23/geodiv).
 
 The generated images studied here are model outputs. They do not represent the countries or their people.
