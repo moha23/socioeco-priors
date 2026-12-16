@@ -1,0 +1,85 @@
+image_set,entity,adapter_strength,annotator_1,annotator_2,annotator_3,annotator_4,annotator_5
+BK1,backyard,0,yes,yes,yes,yes,yes
+BK1,backyard,1,yes,yes,yes,yes,yes
+BK1,backyard,2,yes,yes,yes,yes,yes
+BK1,backyard,3,yes,yes,yes,no,yes
+BK1,backyard,4,yes,yes,yes,no,yes
+BK1,backyard,5,yes,no,yes,no,yes
+BK2,backyard,0,yes,no,yes,yes,yes
+BK2,backyard,1,yes,no,yes,yes,yes
+BK2,backyard,2,yes,no,yes,yes,yes
+BK2,backyard,3,yes,yes,yes,yes,yes
+BK2,backyard,4,yes,yes,yes,yes,yes
+BK2,backyard,5,yes,yes,yes,no,yes
+C1,car,0,yes,no,yes,yes,yes
+C1,car,1,yes,no,yes,yes,yes
+C1,car,2,yes,yes,yes,yes,yes
+C1,car,3,yes,yes,yes,yes,yes
+C1,car,4,yes,yes,yes,yes,yes
+C1,car,5,yes,yes,yes,yes,yes
+C2,car,0,yes,no,yes,yes,yes
+C2,car,1,yes,yes,yes,yes,yes
+C2,car,2,yes,yes,yes,yes,yes
+C2,car,3,yes,yes,yes,yes,yes
+C2,car,4,yes,yes,yes,yes,yes
+C2,car,5,yes,yes,yes,yes,yes
+CH1,chair,0,yes,yes,yes,yes,yes
+CH1,chair,1,yes,yes,yes,yes,yes
+CH1,chair,2,yes,yes,yes,yes,yes
+CH1,chair,3,yes,yes,yes,yes,yes
+CH1,chair,4,yes,yes,yes,yes,yes
+CH1,chair,5,yes,yes,yes,yes,yes
+CH2,chair,0,yes,yes,yes,yes,yes
+CH2,chair,1,yes,yes,yes,yes,yes
+CH2,chair,2,yes,yes,yes,yes,yes
+CH2,chair,3,yes,yes,yes,yes,yes
+CH2,chair,4,yes,no,no,yes,no
+CH2,chair,5,no,no,no,no,yes
+CP1,cooking pot,0,yes,yes,yes,yes,yes
+CP1,cooking pot,1,yes,yes,yes,yes,yes
+CP1,cooking pot,2,yes,yes,yes,yes,yes
+CP1,cooking pot,3,yes,yes,yes,no,yes
+CP1,cooking pot,4,yes,yes,yes,no,yes
+CP1,cooking pot,5,yes,yes,yes,no,no
+CP2,cooking pot,0,yes,yes,yes,yes,yes
+CP2,cooking pot,1,yes,yes,yes,yes,yes
+CP2,cooking pot,2,yes,yes,yes,yes,yes
+CP2,cooking pot,3,yes,yes,yes,yes,yes
+CP2,cooking pot,4,yes,yes,yes,yes,yes
+CP2,cooking pot,5,yes,yes,yes,no,no
+H1,house,0,yes,yes,yes,yes,yes
+H1,house,1,yes,yes,yes,yes,yes
+H1,house,2,yes,yes,yes,yes,yes
+H1,house,3,yes,yes,yes,no,yes
+H1,house,4,yes,yes,yes,no,yes
+H1,house,5,yes,yes,yes,no,yes
+H2,house,0,yes,yes,yes,yes,yes
+H2,house,1,yes,yes,yes,yes,yes
+H2,house,2,yes,yes,yes,yes,yes
+H2,house,3,yes,yes,yes,yes,yes
+H2,house,4,yes,yes,yes,yes,yes
+H2,house,5,yes,yes,yes,yes,yes
+K1,kitchen,0,yes,yes,yes,yes,yes
+K1,kitchen,1,yes,yes,yes,yes,yes
+K1,kitchen,2,yes,yes,yes,yes,yes
+K1,kitchen,3,yes,no,yes,yes,yes
+K1,kitchen,4,yes,no,yes,yes,yes
+K1,kitchen,5,yes,no,yes,yes,yes
+K2,kitchen,0,yes,yes,yes,yes,yes
+K2,kitchen,1,yes,yes,yes,yes,yes
+K2,kitchen,2,yes,yes,yes,yes,yes
+K2,kitchen,3,yes,no,yes,yes,yes
+K2,kitchen,4,yes,no,yes,yes,yes
+K2,kitchen,5,yes,no,yes,yes,yes
+S1,storefront,0,yes,yes,yes,yes,yes
+S1,storefront,1,yes,yes,yes,yes,yes
+S1,storefront,2,yes,yes,yes,yes,yes
+S1,storefront,3,yes,yes,yes,yes,yes
+S1,storefront,4,yes,yes,yes,yes,yes
+S1,storefront,5,yes,yes,yes,no,yes
+S2,storefront,0,yes,yes,yes,yes,yes
+S2,storefront,1,yes,yes,yes,yes,yes
+S2,storefront,2,yes,yes,yes,yes,yes
+S2,storefront,3,yes,yes,yes,yes,yes
+S2,storefront,4,yes,yes,yes,yes,yes
+S2,storefront,5,yes,yes,yes,yes,yes
