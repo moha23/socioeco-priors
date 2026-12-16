@@ -1,13 +1,32 @@
-# On Persistent Socioeconomic Priors in Text-to-Image Models
+# On Persistent Socioeconomic Priors in Text-to-Image Models (AAAI 2027)
 
-Mohana Singh\*, Abhipsa Basu\*, Maya Raghunathan, R. Venkatesh Babu
-(\*equal contribution)
+[Mohana Singh*](https://github.com/moha23), [Abhipsa Basu*](https://abhipsabasu.github.io/), Maya Raghunathan, [R. Venkatesh Babu](https://cds.iisc.ac.in/faculty/venky/)
 
-AAAI 2027, AI for Social Impact Track | [Extended version on arXiv](https://arxiv.org/abs/2612.22723)
+<sup><small>*Equal contribution</small></sup>
+
+This is the official repository for **On Persistent Socioeconomic Priors in Text-to-Image Models** (AAAI 2027, AI for Social Impact Track).
+
+<p align="center">
+    <a href="https://arxiv.org/abs/2612.22723">Paper</a> | <a href="https://moha23.github.io/socioeco-priors/">Project Page</a>
+</p>
 
 *Abstract*: The rapid proliferation of text-to-image (T2I) models raises significant concerns about the biases they propagate, particularly across geographic contexts. While prior work has established that these models, when conditioned on country prompts, often produce stereotypical socioeconomic representations, the mechanisms underlying this remains poorly understood. We investigate whether such biases stem from limited representational capacity or emerge during the generation process itself. Notably, we find that these models do not necessarily lack the representational capacity to depict diverse portrayals, yet they default to overwhelmingly imbalanced outputs. We then examine two potential upstream sources of bias, including the training data and text conditioning, and find that although both encode socioeconomic associations, neither sufficiently explains the magnitude of bias observed in default generations. Finally, through controlled editing and attribution analyses, we perform a mechanistic dissection of the diffusion process. Our experiments reveal (i) that socioeconomic bias is distributed across multiple components of the generation pipeline, including text conditioning and learned visual priors, (ii) an asymmetric rigidity that makes affluent portrayals of Global South countries substantially harder to induce than the reverse transition, and (iii) distinct semantic directions associated with different geographic tokens. Together, these findings provide new insights into how socioeconomic bias emerges during diffusion and motivate more principled approaches to debiasing and controllable generation.
 
-## Contents
+## Table of Contents
+
+* [Repository Structure](#repository-structure)
+* [Affluence Adapter](#affluence-adapter)
+* [Text Encoder Analysis](#text-encoder-analysis)
+* [Editing Experiments](#editing-experiments)
+* [Affluence Transition Strength](#affluence-transition-strength)
+* [Visual Similarity Metrics](#visual-similarity-metrics)
+* [Affluence and Maintenance Scores](#affluence-and-maintenance-scores)
+* [Human Evaluation](#human-evaluation)
+* [Citation](#citation)
+* [License](#license)
+* [Acknowledgements](#acknowledgements)
+
+## Repository structure
 
 | Path | What it is |
 |---|---|
