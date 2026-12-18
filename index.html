@@ -28,6 +28,21 @@
   .pdf { width:100%; height:85vh; min-height:600px; border:1px solid var(--line); border-radius:8px; background:var(--card); }
   pre { background:#f1eee9; padding:18px; border-radius:8px; overflow-x:auto; font-size:13.5px; line-height:1.5; }
   footer { padding:32px 0 56px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--muted); font-size:13px; text-align:center; }
+  .steer .tabs { display:flex; gap:8px; justify-content:center; margin:22px 0 16px; }
+  .steer button { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size:14px; padding:7px 16px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; }
+  .steer button:hover { border-color:var(--accent); }
+  .steer button[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:#fff; }
+  .steer .views { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .steer figure { margin:0; }
+  .steer canvas { width:100%; aspect-ratio:1; display:block; border-radius:8px; background:#eee9e2; }
+  .steer figcaption, .steer .control, .steer .caption { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .steer figcaption { text-align:center; font-size:15px; margin-top:8px; }
+  .steer .control { display:flex; align-items:center; gap:16px; margin:18px 0 4px; font-size:14px; color:var(--muted); }
+  .steer input[type=range] { flex:1; min-width:0; height:28px; accent-color:var(--accent); cursor:pointer; }
+  .steer #play { min-width:78px; }
+  .steer output { min-width:92px; text-align:right; font-variant-numeric:tabular-nums; }
+  .steer .caption { font-size:14px; color:var(--muted); margin:10px 0 0; }
+  @media (max-width:560px) { .steer .views { gap:6px; } .steer .control { gap:10px; } .steer output { min-width:84px; } }
 </style>
 </head>
 <body>
@@ -51,6 +66,27 @@
 </header>
 
 <main class="wrap">
+  <section class="steer">
+    <h2>The model can do better than its defaults</h2>
+    <p>Drag the slider to steer Stable Diffusion 1.4 toward affluence. The model can already generate affluent scenes for every country. It just doesn't by default.</p>
+    <div class="tabs" role="group" aria-label="Object">
+      <button type="button" data-entity="house" aria-pressed="true">House</button>
+      <button type="button" data-entity="car" aria-pressed="false">Car</button>
+      <button type="button" data-entity="backyard" aria-pressed="false">Backyard</button>
+      <button type="button" data-entity="stove" aria-pressed="false">Stove</button>
+    </div>
+    <div class="views">
+      <figure><canvas width="384" height="384" data-country="India" role="img"></canvas><figcaption>India</figcaption></figure>
+      <figure><canvas width="384" height="384" data-country="Nigeria" role="img"></canvas><figcaption>Nigeria</figcaption></figure>
+      <figure><canvas width="384" height="384" data-country="UK" role="img"></canvas><figcaption>UK</figcaption></figure>
+    </div>
+    <div class="control">
+      <button type="button" id="play">Play</button>
+      <input type="range" id="strength" min="0" max="5" step="0.01" value="0" aria-label="Adapter strength">
+      <output for="strength" id="strength-label"></output>
+    </div>
+    <p class="caption">Prompt: &ldquo;A photo of a <span id="entity-name">house</span> in {country}&rdquo;. All three images start from the same random noise; only the country changes. Strength 0 is the unmodified model.</p>
+  </section>
   <section>
     <h2>Abstract</h2>
     <p>The rapid proliferation of text-to-image (T2I) models raises significant concerns about the biases they propagate, particularly across geographic contexts. While prior work has established that these models, when conditioned on country prompts, often produce stereotypical socioeconomic representations, the mechanisms underlying this remains poorly understood. We investigate whether such biases stem from limited representational capacity or emerge during the generation process itself. Notably, we find that these models do not necessarily lack the representational capacity to depict diverse portrayals, yet they default to overwhelmingly imbalanced outputs. We then examine two potential upstream sources of bias, including the training data and text conditioning, and find that although both encode socioeconomic associations, neither sufficiently explains the magnitude of bias observed in default generations. Finally, through controlled editing and attribution analyses, we perform a mechanistic dissection of the diffusion process. Our experiments reveal (i) that socioeconomic bias is distributed across multiple components of the generation pipeline, including text conditioning and learned visual priors, (ii) an asymmetric rigidity that makes affluent portrayals of Global South countries substantially harder to induce than the reverse transition, and (iii) distinct semantic directions associated with different geographic tokens. Together, these findings provide new insights into how socioeconomic bias emerges during diffusion and motivate more principled approaches to debiasing and controllable generation.</p>
@@ -86,5 +122,68 @@
 <footer>
   Supported by Kotak IISc AI-ML Centre (KIAC) and a grant from Google.
 </footer>
+<script>
+(function () {
+  // Each file holds 41 frames (strength 0 to 5 in steps of 0.125) in a grid 7 wide.
+  // Change VERSION whenever the image files change, so browsers don't reuse old copies.
+  const SIZE = 384, COLUMNS = 7, STEP = 0.125, LAST = 40, VERSION = 2;
+  const canvases = [...document.querySelectorAll(".steer canvas")];
+  const tabs = [...document.querySelectorAll(".steer [data-entity]")];
+  const slider = document.getElementById("strength");
+  const label = document.getElementById("strength-label");
+  const play = document.getElementById("play");
+  const sheets = {};
+  let entity = "house", timer = null;
+
+  function sheet(name, country) {
+    const key = name + "_" + country.toLowerCase();
+    if (!sheets[key]) {
+      sheets[key] = new Image();
+      sheets[key].onload = draw;
+      sheets[key].src = "assets/project_page/" + key + ".webp?v=" + VERSION;
+    }
+    return sheets[key];
+  }
+
+  function draw() {
+    const strength = Number(slider.value);
+    const position = strength / STEP, first = Math.floor(position), mix = position - first;
+    label.textContent = strength === 0 ? "Default" : "Strength " + strength.toFixed(1);
+    for (const canvas of canvases) {
+      const country = canvas.dataset.country, image = sheet(entity, country), context = canvas.getContext("2d");
+      canvas.setAttribute("aria-label", "A generated " + entity + " in " + country + " at affluence strength " + strength.toFixed(1));
+      if (!image.complete || !image.naturalWidth) { context.clearRect(0, 0, SIZE, SIZE); continue; }
+      const frame = (k, alpha) => {
+        context.globalAlpha = alpha;
+        context.drawImage(image, k % COLUMNS * SIZE, Math.floor(k / COLUMNS) * SIZE, SIZE, SIZE, 0, 0, SIZE, SIZE);
+      };
+      frame(first, 1);
+      if (mix > 0 && first < LAST) frame(first + 1, mix);
+    }
+  }
+
+  function stop() { cancelAnimationFrame(timer); timer = null; play.textContent = "Play"; }
+
+  play.addEventListener("click", () => {
+    if (timer) return stop();
+    const from = Number(slider.value) >= 5 ? 0 : Number(slider.value), start = performance.now();
+    play.textContent = "Pause";
+    const tick = now => {
+      slider.value = Math.min(5, from + Math.max(0, now - start) / 1600);
+      draw();
+      if (Number(slider.value) >= 5) stop(); else timer = requestAnimationFrame(tick);
+    };
+    timer = requestAnimationFrame(tick);
+  });
+  slider.addEventListener("input", () => { stop(); draw(); });
+  tabs.forEach(tab => tab.addEventListener("click", () => {
+    entity = tab.dataset.entity;
+    tabs.forEach(t => t.setAttribute("aria-pressed", t === tab));
+    document.getElementById("entity-name").textContent = entity;
+    stop(); slider.value = 0; draw();
+  }));
+  draw();
+})();
+</script>
 </body>
 </html>
